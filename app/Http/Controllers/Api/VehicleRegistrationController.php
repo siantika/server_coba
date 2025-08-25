@@ -11,7 +11,8 @@ class VehicleRegistrationController extends Controller
     // GET /api/vehicles → ambil semua data
     public function index()
     {
-        return VehicleRegistration::all();
+        $vehicles = VehicleRegistration::all();
+        return view('vehicles.index', compact('vehicles'));
     }
 
     // POST /api/vehicles → simpan data baru
@@ -51,9 +52,12 @@ class VehicleRegistrationController extends Controller
     }
 
     // DELETE /api/vehicles/{id} → hapus data
-    public function destroy(VehicleRegistration $vehicleRegistration)
-    {
-        $vehicleRegistration->delete();
-        return response()->json(null, 204);
-    }
+public function destroy($id)
+{
+    $vehicleRegistration = \App\Models\VehicleRegistration::findOrFail($id);
+    $vehicleRegistration->delete();
+
+    return response()->json(['message' => "Data dengan ID {$id} berhasil dihapus"], 200);
+}
+
 }
